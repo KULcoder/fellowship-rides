@@ -1,7 +1,9 @@
-# Maintainer review is required for everything; deployment-critical paths are listed explicitly.
-*                    @KULcoder
+# Changes to these paths need the maintainer's approval (enforced by the dev/main rulesets).
+# They decide what runs in CI and in production, or define the project's security rules.
 /.github/            @KULcoder
 /Dockerfile          @KULcoder
 /compose.yaml        @KULcoder
+/.dockerignore       @KULcoder
 /.claude/skills/     @KULcoder
 /SECURITY.md         @KULcoder
+/CLAUDE.md           @KULcoder
