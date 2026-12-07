@@ -39,7 +39,8 @@ description: Use when writing, changing, testing or reviewing code in the fellow
 
 ## 分支与 PR
 
-- 从 `dev` 拉 `feature/...` 或 `fix/...`，向 `dev` 开 PR；`dev` → `main` 需要另一个人 approve。
+- 从 `dev` 拉 `feature/...` 或 `fix/...`，向 `dev` 开 PR（squash 合并）；`dev` → `main` 需要另一个人 approve（merge commit 合并）。规则细节见 `CONTRIBUTING.md`。
+- CI 的必需检查叫 `backend` 和 `frontend`（`.github/workflows/ci.yml`），改 job 名字会让分支规则失效，要同时改规则。
 - 提交信息：`feat:` / `fix:` / `docs:` / `test:` / `chore:` + 简短说明（可以用中文）。
 - 一个 PR 做一件事。混在一起的重构和功能要拆开。
 - **周六中午到周日中午（太平洋时间）不合并到 `main`**，除非是修线上故障。
