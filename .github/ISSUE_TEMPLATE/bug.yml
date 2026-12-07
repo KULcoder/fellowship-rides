@@ -1,0 +1,24 @@
+name: 问题 / Bug
+description: 哪里出错了或不好用
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ 这是公开页面：**不要**贴真实的人名、电话、地址或截图里的个人信息。安全漏洞请按 SECURITY.md 私下报告。"
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你做了什么，期望看到什么，实际看到什么
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现
+      placeholder: "1. 打开名单页\n2. 粘贴……\n3. ……"
+  - type: input
+    id: where
+    attributes:
+      label: 设备 / 浏览器
+      placeholder: iPhone Safari / 电脑 Chrome

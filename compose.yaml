@@ -1,0 +1,29 @@
+# Production-style compose. Secrets come from an .env passed by the deployment
+# (`docker compose --env-file`, or an `include:` with env_file). Never commit .env.
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_GOOGLE_BROWSER_KEY: ${VITE_GOOGLE_BROWSER_KEY}
+        VITE_TEST_TOOLS: ${VITE_TEST_TOOLS:-}
+    image: fellowship-rides:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      GOOGLE_SERVER_KEY: ${GOOGLE_SERVER_KEY}
+      COORDINATOR_CODE: ${COORDINATOR_CODE}
+      SIGNUP_SHEET_URL: ${SIGNUP_SHEET_URL:-}   # form responses sheet; stays server-side
+      PROVIDER: google
+    volumes:
+      - ${DATA_DIR:-/data/fellowship-rides}:/app/data
+    ports:
+      - "127.0.0.1:8090:8000"   # local only; Docker bypasses ufw, never publish on 0.0.0.0
+    networks:
+      default: {}
+      edge:
+        aliases: [fellowship-rides]   # the shared tunnel reaches us at http://fellowship-rides:8000
+
+networks:
+  edge:
+    external: true   # shared with a reverse proxy / Cloudflare Tunnel; create once: docker network create edge

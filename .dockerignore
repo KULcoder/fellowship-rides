@@ -1,0 +1,11 @@
+**/node_modules
+**/.venv
+**/dist
+**/data
+**/.env
+**/.env.*
+**/__pycache__
+.git
+.superpowers
+docs
+frontend/openapi.json

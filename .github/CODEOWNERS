@@ -1,0 +1,7 @@
+# Maintainer review is required for everything; deployment-critical paths are listed explicitly.
+*                    @KULcoder
+/.github/            @KULcoder
+/Dockerfile          @KULcoder
+/compose.yaml        @KULcoder
+/.claude/skills/     @KULcoder
+/SECURITY.md         @KULcoder

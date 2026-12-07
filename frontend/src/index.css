@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f5f8;
+  --color-card: #ffffff;
+  --color-ink: #1b2432;
+  --color-muted: #667085;
+  --color-line: #dce1e8;
+  --color-road: #f4b400;
+  --color-road-deep: #c98f00;
+  --color-hard: #c8372d;
+  --color-hard-bg: #fdecea;
+  --color-soft: #b26a00;
+  --color-soft-bg: #fff3dc;
+  --color-ok: #13804f;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--color-paper); color: var(--color-ink); -webkit-tap-highlight-color: transparent; }
+.tnum { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* iOS Safari: keep native date/time values left-aligned and inside the box. */
+input[type='date']::-webkit-date-and-time-value,
+input[type='time']::-webkit-date-and-time-value { text-align: left; }

@@ -1,0 +1,13 @@
+.superpowers/
+.env
+data/
+node_modules/
+.venv/
+dist/
+__pycache__/
+*.pyc
+.env.*
+!.env.example
+*.db
+.claude/worktrees/
+.claude/settings.local.json

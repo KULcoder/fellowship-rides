@@ -1,0 +1,1850 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "团契接送协调",
+  "version": "0.1.0"
+ },
+ "paths": {
+  "/api/health": {
+   "get": {
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "type": "object",
+         "title": "Response Health Api Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/geocode": {
+   "post": {
+    "summary": "Geocode",
+    "operationId": "geocode_api_geocode_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/GeocodeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Location"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/solve": {
+   "post": {
+    "summary": "Solve Plan",
+    "operationId": "solve_plan_api_solve_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SolveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/solve-week": {
+   "post": {
+    "summary": "Solve Both Days",
+    "description": "Both activities at once, resting drivers on the other day where possible.",
+    "operationId": "solve_both_days_api_solve_week_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SolveWeekIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SolveWeekOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/evaluate": {
+   "post": {
+    "summary": "Evaluate Plan",
+    "operationId": "evaluate_plan_api_evaluate_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EvaluateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Plan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/move-options": {
+   "post": {
+    "summary": "Move Options",
+    "description": "For each other car: extra detour and that car's violations if the student moved there.",
+    "operationId": "move_options_api_move_options_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MoveOptionsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MoveOption"
+         },
+         "title": "Response Move Options Api Move Options Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/publish": {
+   "post": {
+    "summary": "Publish",
+    "operationId": "publish_api_publish_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PublishIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PublishOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth-check": {
+   "get": {
+    "summary": "Auth Check",
+    "operationId": "auth_check_api_auth_check_get",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "boolean"
+         },
+         "title": "Response Auth Check Api Auth Check Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/route-paths": {
+   "post": {
+    "summary": "Route Paths",
+    "description": "Road geometry per used car (home → pickups → destination); cached by the exact point sequence.",
+    "operationId": "route_paths_api_route_paths_post",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EvaluateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/RoutePath"
+         },
+         "title": "Response Route Paths Api Route Paths Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/week": {
+   "get": {
+    "summary": "Get Week",
+    "operationId": "get_week_api_week_get",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/WeekOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/drafts": {
+   "get": {
+    "summary": "Get Drafts",
+    "operationId": "get_drafts_api_drafts_get",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": {
+          "$ref": "#/components/schemas/StoredDraft"
+         },
+         "propertyNames": {
+          "enum": [
+           "bible_study",
+           "sunday_service"
+          ]
+         },
+         "title": "Response Get Drafts Api Drafts Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/drafts/{kind}": {
+   "put": {
+    "summary": "Save Draft",
+    "operationId": "save_draft_api_drafts__kind__put",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "enum": [
+        "bible_study",
+        "sunday_service"
+       ],
+       "type": "string",
+       "title": "Kind"
+      }
+     },
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SaveDraftIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SaveDraftOut"
+        }
+       }
+      }
+     },
+     "409": {
+      "description": "Someone saved a newer version"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/signups": {
+   "get": {
+    "summary": "Signups",
+    "description": "This week's ride signups from the form responses sheet (latest response per person).",
+    "operationId": "signups_api_signups_get",
+    "parameters": [
+     {
+      "name": "x-coordinator-code",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Coordinator-Code"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Signup"
+         },
+         "title": "Response Signups Api Signups Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/public/{token}": {
+   "get": {
+    "summary": "Get Public",
+    "operationId": "get_public_api_public__token__get",
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Token"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/PublicPlan"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Draft": {
+    "properties": {
+     "event": {
+      "$ref": "#/components/schemas/Event"
+     },
+     "requests": {
+      "items": {
+       "$ref": "#/components/schemas/RideRequest"
+      },
+      "type": "array",
+      "title": "Requests"
+     },
+     "drivers": {
+      "items": {
+       "$ref": "#/components/schemas/DriverOffer"
+      },
+      "type": "array",
+      "title": "Drivers"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/PlanSettings"
+     },
+     "pins": {
+      "items": {
+       "$ref": "#/components/schemas/Pin"
+      },
+      "type": "array",
+      "title": "Pins"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Plan"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "type": "object",
+    "required": [
+     "event"
+    ],
+    "title": "Draft",
+    "description": "A coordinator's working copy for one activity, shared across devices."
+   },
+   "DriverOffer": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "person": {
+      "$ref": "#/components/schemas/Person"
+     },
+     "start": {
+      "$ref": "#/components/schemas/Location"
+     },
+     "seats": {
+      "type": "integer",
+      "minimum": 1.0,
+      "title": "Seats",
+      "default": 4
+     },
+     "seat_layout": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Seat Layout"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "person",
+     "start"
+    ],
+    "title": "DriverOffer"
+   },
+   "EvaluateIn": {
+    "properties": {
+     "problem": {
+      "$ref": "#/components/schemas/Problem"
+     },
+     "routes": {
+      "items": {
+       "$ref": "#/components/schemas/Route"
+      },
+      "type": "array",
+      "title": "Routes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "problem",
+     "routes"
+    ],
+    "title": "EvaluateIn"
+   },
+   "Event": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "bible_study",
+       "sunday_service"
+      ],
+      "title": "Kind"
+     },
+     "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Starts At"
+     },
+     "destination": {
+      "$ref": "#/components/schemas/Location"
+     },
+     "arrive_buffer_min": {
+      "type": "integer",
+      "title": "Arrive Buffer Min",
+      "default": 5
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "starts_at",
+     "destination"
+    ],
+    "title": "Event"
+   },
+   "GeocodeIn": {
+    "properties": {
+     "address": {
+      "type": "string",
+      "title": "Address"
+     }
+    },
+    "type": "object",
+    "required": [
+     "address"
+    ],
+    "title": "GeocodeIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Location": {
+    "properties": {
+     "address": {
+      "type": "string",
+      "title": "Address"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     },
+     "place_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Place Id"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "ok",
+       "needs_review"
+      ],
+      "title": "Status",
+      "default": "needs_review"
+     }
+    },
+    "type": "object",
+    "required": [
+     "address"
+    ],
+    "title": "Location"
+   },
+   "MoveOption": {
+    "properties": {
+     "driver_id": {
+      "type": "string",
+      "title": "Driver Id"
+     },
+     "delta_detour_min": {
+      "type": "number",
+      "title": "Delta Detour Min"
+     },
+     "new_hard_violations": {
+      "type": "integer",
+      "title": "New Hard Violations"
+     },
+     "new_soft_violations": {
+      "type": "integer",
+      "title": "New Soft Violations"
+     },
+     "request_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Request Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "driver_id",
+     "delta_detour_min",
+     "new_hard_violations",
+     "new_soft_violations",
+     "request_ids"
+    ],
+    "title": "MoveOption"
+   },
+   "MoveOptionsIn": {
+    "properties": {
+     "problem": {
+      "$ref": "#/components/schemas/Problem"
+     },
+     "routes": {
+      "items": {
+       "$ref": "#/components/schemas/Route"
+      },
+      "type": "array",
+      "title": "Routes"
+     },
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "problem",
+     "routes",
+     "request_id"
+    ],
+    "title": "MoveOptionsIn"
+   },
+   "Person": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "phone": {
+      "type": "string",
+      "title": "Phone",
+      "default": ""
+     },
+     "gender": {
+      "type": "string",
+      "enum": [
+       "M",
+       "F"
+      ],
+      "title": "Gender"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "gender"
+    ],
+    "title": "Person"
+   },
+   "Pin": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "driver_id": {
+      "type": "string",
+      "title": "Driver Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "driver_id"
+    ],
+    "title": "Pin"
+   },
+   "Plan": {
+    "properties": {
+     "routes": {
+      "items": {
+       "$ref": "#/components/schemas/Route"
+      },
+      "type": "array",
+      "title": "Routes"
+     },
+     "unassigned": {
+      "items": {
+       "$ref": "#/components/schemas/Unassigned"
+      },
+      "type": "array",
+      "title": "Unassigned"
+     },
+     "violations": {
+      "items": {
+       "$ref": "#/components/schemas/Violation"
+      },
+      "type": "array",
+      "title": "Violations"
+     },
+     "metrics": {
+      "$ref": "#/components/schemas/PlanMetrics"
+     }
+    },
+    "type": "object",
+    "required": [
+     "routes",
+     "unassigned",
+     "violations",
+     "metrics"
+    ],
+    "title": "Plan"
+   },
+   "PlanMetrics": {
+    "properties": {
+     "assigned": {
+      "type": "integer",
+      "title": "Assigned"
+     },
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "drivers_used": {
+      "type": "integer",
+      "title": "Drivers Used"
+     },
+     "total_detour_min": {
+      "type": "number",
+      "title": "Total Detour Min"
+     },
+     "hard_violations": {
+      "type": "integer",
+      "title": "Hard Violations"
+     },
+     "soft_violations": {
+      "type": "integer",
+      "title": "Soft Violations"
+     }
+    },
+    "type": "object",
+    "required": [
+     "assigned",
+     "total",
+     "drivers_used",
+     "total_detour_min",
+     "hard_violations",
+     "soft_violations"
+    ],
+    "title": "PlanMetrics"
+   },
+   "PlanSettings": {
+    "properties": {
+     "comfort_detour_min": {
+      "type": "integer",
+      "title": "Comfort Detour Min",
+      "default": 20
+     },
+     "stop_service_min": {
+      "type": "integer",
+      "title": "Stop Service Min",
+      "default": 3
+     }
+    },
+    "type": "object",
+    "title": "PlanSettings"
+   },
+   "Problem": {
+    "properties": {
+     "event": {
+      "$ref": "#/components/schemas/Event"
+     },
+     "requests": {
+      "items": {
+       "$ref": "#/components/schemas/RideRequest"
+      },
+      "type": "array",
+      "title": "Requests"
+     },
+     "drivers": {
+      "items": {
+       "$ref": "#/components/schemas/DriverOffer"
+      },
+      "type": "array",
+      "title": "Drivers"
+     },
+     "settings": {
+      "$ref": "#/components/schemas/PlanSettings"
+     },
+     "pins": {
+      "items": {
+       "$ref": "#/components/schemas/Pin"
+      },
+      "type": "array",
+      "title": "Pins"
+     }
+    },
+    "type": "object",
+    "required": [
+     "event"
+    ],
+    "title": "Problem"
+   },
+   "PublicPlan": {
+    "properties": {
+     "event_kind": {
+      "type": "string",
+      "enum": [
+       "bible_study",
+       "sunday_service"
+      ],
+      "title": "Event Kind"
+     },
+     "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Starts At"
+     },
+     "destination_name": {
+      "type": "string",
+      "title": "Destination Name"
+     },
+     "destination_lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination Lat"
+     },
+     "destination_lng": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Destination Lng"
+     },
+     "routes": {
+      "items": {
+       "$ref": "#/components/schemas/PublicRoute"
+      },
+      "type": "array",
+      "title": "Routes"
+     },
+     "unassigned_names": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Unassigned Names"
+     }
+    },
+    "type": "object",
+    "required": [
+     "event_kind",
+     "starts_at",
+     "destination_name",
+     "destination_lat",
+     "destination_lng",
+     "routes",
+     "unassigned_names"
+    ],
+    "title": "PublicPlan"
+   },
+   "PublicRoute": {
+    "properties": {
+     "driver_name": {
+      "type": "string",
+      "title": "Driver Name"
+     },
+     "depart_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Depart At"
+     },
+     "arrive_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arrive At"
+     },
+     "stops": {
+      "items": {
+       "$ref": "#/components/schemas/PublicStop"
+      },
+      "type": "array",
+      "title": "Stops"
+     }
+    },
+    "type": "object",
+    "required": [
+     "driver_name",
+     "depart_at",
+     "arrive_at",
+     "stops"
+    ],
+    "title": "PublicRoute"
+   },
+   "PublicStop": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "eta": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Eta"
+     },
+     "lat": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lat"
+     },
+     "lng": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lng"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "eta",
+     "lat",
+     "lng"
+    ],
+    "title": "PublicStop"
+   },
+   "PublishIn": {
+    "properties": {
+     "problem": {
+      "$ref": "#/components/schemas/Problem"
+     },
+     "plan": {
+      "$ref": "#/components/schemas/Plan"
+     }
+    },
+    "type": "object",
+    "required": [
+     "problem",
+     "plan"
+    ],
+    "title": "PublishIn"
+   },
+   "PublishOut": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token"
+    ],
+    "title": "PublishOut"
+   },
+   "RideRequest": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "person": {
+      "$ref": "#/components/schemas/Person"
+     },
+     "pickup": {
+      "$ref": "#/components/schemas/Location"
+     },
+     "note": {
+      "type": "string",
+      "title": "Note",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "person",
+     "pickup"
+    ],
+    "title": "RideRequest"
+   },
+   "Route": {
+    "properties": {
+     "driver_id": {
+      "type": "string",
+      "title": "Driver Id"
+     },
+     "request_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Request Ids"
+     },
+     "locked": {
+      "type": "boolean",
+      "title": "Locked",
+      "default": false
+     },
+     "front_seat_request_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Front Seat Request Id"
+     },
+     "depart_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Depart At"
+     },
+     "etas": {
+      "additionalProperties": {
+       "type": "string",
+       "format": "date-time"
+      },
+      "type": "object",
+      "title": "Etas"
+     },
+     "arrive_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Arrive At"
+     },
+     "drive_min": {
+      "type": "number",
+      "title": "Drive Min",
+      "default": 0
+     },
+     "detour_min": {
+      "type": "number",
+      "title": "Detour Min",
+      "default": 0
+     },
+     "idle_reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idle Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "driver_id"
+    ],
+    "title": "Route"
+   },
+   "RoutePath": {
+    "properties": {
+     "driver_id": {
+      "type": "string",
+      "title": "Driver Id"
+     },
+     "polyline": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Polyline"
+     }
+    },
+    "type": "object",
+    "required": [
+     "driver_id",
+     "polyline"
+    ],
+    "title": "RoutePath"
+   },
+   "SaveDraftIn": {
+    "properties": {
+     "base_version": {
+      "type": "integer",
+      "title": "Base Version"
+     },
+     "draft": {
+      "$ref": "#/components/schemas/Draft"
+     }
+    },
+    "type": "object",
+    "required": [
+     "base_version",
+     "draft"
+    ],
+    "title": "SaveDraftIn"
+   },
+   "SaveDraftOut": {
+    "properties": {
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version"
+    ],
+    "title": "SaveDraftOut"
+   },
+   "Signup": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "contact": {
+      "type": "string",
+      "title": "Contact"
+     },
+     "gender": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "M",
+         "F"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gender"
+     },
+     "bible_study": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bible Study"
+     },
+     "sunday_service": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sunday Service"
+     },
+     "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Submitted At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "contact",
+     "gender",
+     "bible_study",
+     "sunday_service",
+     "submitted_at"
+    ],
+    "title": "Signup"
+   },
+   "SolveIn": {
+    "properties": {
+     "problem": {
+      "$ref": "#/components/schemas/Problem"
+     },
+     "fixed_routes": {
+      "items": {
+       "$ref": "#/components/schemas/Route"
+      },
+      "type": "array",
+      "title": "Fixed Routes",
+      "default": []
+     },
+     "avoid_driver_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Avoid Driver Ids",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "problem"
+    ],
+    "title": "SolveIn"
+   },
+   "SolveWeekIn": {
+    "properties": {
+     "bible_study": {
+      "$ref": "#/components/schemas/SolveIn"
+     },
+     "sunday_service": {
+      "$ref": "#/components/schemas/SolveIn"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bible_study",
+     "sunday_service"
+    ],
+    "title": "SolveWeekIn"
+   },
+   "SolveWeekOut": {
+    "properties": {
+     "bible_study": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "sunday_service": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "shared_drivers": {
+      "type": "integer",
+      "title": "Shared Drivers"
+     }
+    },
+    "type": "object",
+    "required": [
+     "bible_study",
+     "sunday_service",
+     "shared_drivers"
+    ],
+    "title": "SolveWeekOut"
+   },
+   "StoredDraft": {
+    "properties": {
+     "version": {
+      "type": "integer",
+      "title": "Version"
+     },
+     "draft": {
+      "$ref": "#/components/schemas/Draft"
+     }
+    },
+    "type": "object",
+    "required": [
+     "version",
+     "draft"
+    ],
+    "title": "StoredDraft"
+   },
+   "Unassigned": {
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "title": "Request Id"
+     },
+     "reason": {
+      "type": "string",
+      "enum": [
+       "no_seats",
+       "too_far",
+       "seat_rule",
+       "bad_address"
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_id",
+     "reason"
+    ],
+    "title": "Unassigned"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "Violation": {
+    "properties": {
+     "driver_id": {
+      "type": "string",
+      "title": "Driver Id"
+     },
+     "rule": {
+      "type": "string",
+      "enum": [
+       "capacity",
+       "row_mixed_gender",
+       "late",
+       "detour",
+       "detour_ceiling",
+       "alone_opposite_gender"
+      ],
+      "title": "Rule"
+     },
+     "severity": {
+      "type": "string",
+      "enum": [
+       "hard",
+       "soft"
+      ],
+      "title": "Severity"
+     },
+     "message": {
+      "type": "string",
+      "title": "Message"
+     }
+    },
+    "type": "object",
+    "required": [
+     "driver_id",
+     "rule",
+     "severity",
+     "message"
+    ],
+    "title": "Violation"
+   },
+   "WeekOut": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "saturday": {
+      "type": "string",
+      "title": "Saturday"
+     },
+     "sunday": {
+      "type": "string",
+      "title": "Sunday"
+     },
+     "resets_at": {
+      "type": "string",
+      "title": "Resets At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "saturday",
+     "sunday",
+     "resets_at"
+    ],
+    "title": "WeekOut"
+   }
+  }
+ }
+}
