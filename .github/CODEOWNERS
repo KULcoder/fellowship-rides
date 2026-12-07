@@ -1,9 +1,11 @@
-# Changes to these paths need the maintainer's approval (enforced by the dev/main rulesets).
+# Changes to these paths need approval from ONE of the listed maintainers
+# (enforced by the dev/main rulesets). A PR author can't approve their own PR,
+# so with two owners each one reviews the other's changes.
 # They decide what runs in CI and in production, or define the project's security rules.
-/.github/            @KULcoder
-/Dockerfile          @KULcoder
-/compose.yaml        @KULcoder
-/.dockerignore       @KULcoder
-/.claude/skills/     @KULcoder
-/SECURITY.md         @KULcoder
-/CLAUDE.md           @KULcoder
+/.github/            @KULcoder @hrchengmike
+/Dockerfile          @KULcoder @hrchengmike
+/compose.yaml        @KULcoder @hrchengmike
+/.dockerignore       @KULcoder @hrchengmike
+/.claude/skills/     @KULcoder @hrchengmike
+/SECURITY.md         @KULcoder @hrchengmike
+/CLAUDE.md           @KULcoder @hrchengmike
