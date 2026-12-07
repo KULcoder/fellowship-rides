@@ -12,9 +12,20 @@ feature/xxx ──PR──▶ dev ──自动部署──▶ nonprod（假数�
 
 1. 从 `dev` 拉分支：`feature/<简短描述>` 或 `fix/<简短描述>`。
 2. 小步提交，提交信息用 `feat: ...` / `fix: ...` / `docs: ...` / `chore: ...` / `test: ...`。
-3. 向 **`dev`** 开 PR，CI（前后端测试）必须通过。
+3. 向 **`dev`** 开 PR。CI 的 `backend` 和 `frontend` 两项检查必须通过，然后用 **Squash and merge** 合并（PR 标题就是 dev 上的提交信息）。
 4. 合并到 `dev` 后自动部署到 nonprod，在那里用真实地图验证。
-5. 维护者定期把 `dev` 合并到 `main`（需要另一个人 approve），自动上线。
+5. 维护者定期开 `dev` → `main` 的 PR，需要**另一个人** approve，用 **Create a merge commit** 合并（保持 `dev` 和 `main` 历史一致），然后自动上线。
+
+### 分支规则（GitHub 强制执行）
+
+| | `dev` | `main` |
+|---|---|---|
+| 直接 push / force push / 删除 | 禁止 | 禁止 |
+| CI（`backend`、`frontend`）通过 | 必须 | 必须 |
+| Approve | 不需要；改到 CODEOWNERS 里的路径时需要维护者 approve | 至少 1 人（不能是 PR 作者）；CODEOWNERS 路径还需维护者 |
+| 合并方式 | Squash | Merge commit |
+
+维护者在紧急情况下可以绕过 review 合并 PR（仍然要走 PR，留下记录）。
 
 **部署冻结：** 周六中午到周日中午（太平洋时间）不自动上线生产，攒到之后再部署。
 
