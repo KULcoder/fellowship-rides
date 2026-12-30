@@ -1,0 +1,13 @@
+{
+  "install": "uv sync --frozen --directory backend && npm ci --prefix frontend && ([ -f backend/.env ] || printf 'PROVIDER=fake\\nCOORDINATOR_CODE=dev\\n' > backend/.env) && ([ -f frontend/.env ] || printf 'VITE_TEST_TOOLS=1\\n' > frontend/.env)",
+  "terminals": [
+    {
+      "name": "backend",
+      "command": "cd backend && uv run uvicorn app.main:app --reload --port 8000"
+    },
+    {
+      "name": "frontend",
+      "command": "cd frontend && npm run dev"
+    }
+  ]
+}
